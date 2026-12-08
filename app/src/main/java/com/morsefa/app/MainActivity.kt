@@ -119,6 +119,13 @@ private fun MorseFaApp() {
     var audioOn by remember { mutableStateOf(true) }
     var hapticOn by remember { mutableStateOf(true) }
     var flashOn by remember { mutableStateOf(false) }
+    val cameraPermission = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            playMorse(context, morse, speed, tone, audioOn, hapticOn, flashOn)
+        }
+    }
     val bg = if (dark) Navy else Color(0xFFF2F7F6)
     val panel = if (dark) Panel else Color.White
     val fg = if (dark) Color(0xFFF3FAF9) else Color(0xFF142526)
