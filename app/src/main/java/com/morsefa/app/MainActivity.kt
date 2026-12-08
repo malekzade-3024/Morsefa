@@ -153,7 +153,7 @@ private fun MorseFaApp() {
                     "home" -> HomeScreen(english, panel, fg, { tab = it })
                     "translator" -> TranslatorScreen(
                         english, panel, fg, message, { message = it; morse = encode(it) },
-                        morse, { morse = it }, { message = decode(it) },
+                        morse, { morse = it }, {},
                         audioOn, hapticOn, flashOn, speed, tone,
                         onTransmit = {
                             if (flashOn && androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
